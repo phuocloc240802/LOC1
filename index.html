@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẦN PHƯỚC LỘC - CV Học Thuật</title>
+    
+    <!-- ========== GOOGLE FONTS ========== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ========== CUSTOM PURE CSS ========== -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background-color: #f8fafc;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        
+        /* ========== COLOR PALETTE ========== */
+        :root {
+            --primary-color: #0f172a;    /* Navy Dark */
+            --text-color: #334155;       /* Slate Dark */
+            --accent-color: #0284c7;     /* Accent Blue */
+            --border-color: #e2e8f0;     /* Slate Light */
+            --bg-card: #ffffff;
+        }
+        
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+        
+        /* ========== HEADER (2 COLUMNS WITH AVATAR) ========== */
+        .header-container {
+            display: table;
+            width: 100%;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-info {
+            display: table-cell;
+            vertical-align: middle;
+            width: 75%;
+        }
+
+        .avatar-box {
+            display: table-cell;
+            vertical-align: middle;
+            width: 25%;
+            text-align: right;
+        }
+
+        .avatar-img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+        }
+        
+        .title {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            margin-top: 0.5rem;
+        }
+        
+        .contact-item {
+            display: inline-block;
+            margin-right: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .contact-item span {
+            margin-right: 0.3rem;
+        }
+        
+        .contact-item a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* ========== SECTIONS ========== */
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .section p {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        /* ========== EDUCATION ========== */
+        .education-item {
+            margin-bottom: 1rem;
+        }
+        
+        .degree-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .school-name {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            font-weight: 600;
+            margin: 0.2rem 0;
+        }
+        
+        .education-meta {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 0.4rem;
+        }
+        
+        .gpa {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .research-topic {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            font-style: italic;
+            margin-top: 0.4rem;
+            background-color: #f8fafc;
+            padding: 0.5rem 0.75rem;
+            border-left: 3px solid var(--accent-color);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* ========== SKILLS CONTAINER ========== */
+        .skills-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .skills-col {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+            padding-right: 1rem;
+        }
+
+        .skills-col:last-child {
+            padding-right: 0;
+            padding-left: 1rem;
+        }
+        
+        .skill-category {
+            margin-bottom: 1.25rem;
+        }
+        
+        .skill-category-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        
+        .skill-item {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-bottom: 0.35rem;
+            list-style: none;
+            position: relative;
+            padding-left: 1rem;
+        }
+        
+        .skill-item:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        /* ========== ACTIVITIES & INTERESTS ========== */
+        .activities-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            margin-top: 0.5rem;
+        }
+
+        .activity-col {
+            display: table-cell;
+            width: 50%;
+            padding-right: 0.75rem;
+        }
+
+        .activity-col:last-child {
+            padding-right: 0;
+            padding-left: 0.75rem;
+        }
+        
+        .activity-item {
+            padding: 1rem;
+            background-color: #f8fafc;
+            border-left: 3px solid var(--primary-color);
+            border-radius: 4px;
+            height: 100%;
+        }
+        
+        .activity-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+        
+        .activity-content {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* ========== FOOTER ========== */
+        .footer {
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        /* ========== PRINT BUTTON ========== */
+        .print-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background-color: #1e293b;
+            transform: translateY(-1px);
+        }
+        
+        /* ========== PRINT STYLING (A4 PDF) ========== */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .print-button {
+                display: none !important;
+            }
+            
+            .avatar-img {
+                width: 110px;
+                height: 110px;
+                border: 2px solid var(--border-color);
+            }
+        }
+        
+        /* ========== RESPONSIVE DESIGN (MOBILE) ========== */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .header-container {
+                display: block;
+                text-align: center;
+            }
+            .header-info, .avatar-box {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+            .avatar-box {
+                margin-bottom: 1rem;
+            }
+            .avatar-img {
+                margin: 0 auto;
+            }
+            .skills-col, .activity-col {
+                display: block;
+                width: 100%;
+                padding: 0;
+                margin-bottom: 1rem;
+            }
+            .skills-col:last-child, .activity-col:last-child {
+                padding: 0;
+                margin-bottom: 0;
+            }
+            .name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== PRINT BUTTON ========== -->
+    <button class="print-button" onclick="window.print()">
+        📄 Tải / In PDF
+    </button>
+    
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container">
+        
+        <!-- ========== HEADER & CONTACT INFO ========== -->
+        <div class="header-container">
+            <div class="header-info">
+                <h1 class="name">TRẦN PHƯỚC LỘC</h1>
+                <p class="title">Thạc sĩ Toán ứng dụng</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <a href="tel:0762830737">0762830737</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>✉️</span>
+                        <a href="mailto:phuocloc290502@gmail.com">phuocloc290502@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Tân Quới, Vĩnh Long</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Avatar Area -->
+            <div class="avatar-box">
+                <img src="avatar.jpg" alt="Trần Phước Lộc" class="avatar-img">
+            </div>
+        </div>
+        
+        <!-- ========== GIỚI THIỆU BẢN THÂN ========== -->
+        <section class="section">
+            <h2 class="section-title">Giới Thiệu</h2>
+            <p>
+                Học viên chuyên ngành Toán ứng dụng với kinh nghiệm giảng dạy Toán cho lớp 10, 11, 12. 
+                Có khả năng giải quyết các bài toán phức tạp bằng công cụ CASIO và sở hữu kỹ năng thuyết trình 
+                khoa học mạnh mẽ. Tích cực trong hoạt động cộng đồng và phát triển kỹ năng mềm.
+            </p>
+        </section>
+        
+        <!-- ========== HỌC TẬP ========== -->
+        <section class="section">
+            <h2 class="section-title">Học Tập</h2>
+            <div class="education-item">
+                <div class="degree-title">Sư Phạm Toán Học</div>
+                <div class="school-name">Đại Học Cần Thơ</div>
+                <div class="education-meta">Niên khóa: 2020 - 2024</div>
+                <div class="gpa">GPA: 3.08 / 4.0</div>
+                <div class="research-topic">
+                    <strong>Đề tài nổi bật:</strong> Dạy Học Khám Phá Đạo Hàm - Lớp 11
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== KỸ NĂNG & CÔNG CỤ ========== -->
+        <section class="section">
+            <h2 class="section-title">Kỹ Năng & Công Cụ</h2>
+            <div class="skills-grid">
+                <!-- Column 1: Chuyên môn & Mềm -->
+                <div class="skills-col">
+                    <div class="skill-category">
+                        <div class="skill-category-title">Kỹ Năng Chuyên Môn</div>
+                        <div class="skill-item">Chuyên giải Toán bằng CASIO</div>
+                        <div class="skill-item">Phân tích toán học ứng dụng</div>
+                        <div class="skill-item">Thiết kế bài giảng khoa học</div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-category-title">Kỹ Năng Mềm</div>
+                        <div class="skill-item">Tư duy phản biện</div>
+                        <div class="skill-item">Làm việc nhóm hiệu quả</div>
+                        <div class="skill-item">Thuyết trình khoa học</div>
+                    </div>
+                </div>
+                <!-- Column 2: Ngoại ngữ & Công cụ -->
+                <div class="skills-col">
+                    <div class="skill-category">
+                        <div class="skill-category-title">Ngoại Ngữ</div>
+                        <div class="skill-item">Tiếng Anh - Trình độ B1</div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-category-title">Công Cụ & Công Nghệ</div>
+                        <div class="skill-item">Microsoft Office Suite</div>
+                        <div class="skill-item">Máy tính Casio FX-580VN X</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== SỞ THÍCH & HOẠT ĐỘNG ========== -->
+        <section class="section">
+            <h2 class="section-title">Sở Thích & Hoạt Động</h2>
+            <div class="activities-grid">
+                <div class="activity-col">
+                    <div class="activity-item">
+                        <div class="activity-label">Sở Thích Cá Nhân</div>
+                        <div class="activity-content">Thể Thao</div>
+                    </div>
+                </div>
+                <div class="activity-col">
+                    <div class="activity-item">
+                        <div class="activity-label">Hoạt Động Cộng Đồng</div>
+                        <div class="activity-content">Đội Tuyển Bóng Đá Khoa Sư Phạm</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== FOOTER ========== -->
+        <div class="footer">
+            <p>Tạo ngày: <span id="date"></span> | © 2024 TRẦN PHƯỚC LỘC</p>
+        </div>
+        
+    </div>
+    
+    <!-- ========== JAVASCRIPT FOR DYNAMIC DATE ========== -->
+    <script>
+        document.getElementById('date').textContent = new Date().toLocaleDateString('vi-VN', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>
